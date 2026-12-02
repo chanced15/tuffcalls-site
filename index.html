@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuff Calls</title>
+<meta name="description" content="Tuff Calls: takes on NASCAR, football, soccer, basketball and whatever else is on.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='7' height='7' fill='%23ff8a3d'/%3E%3Crect x='9' width='7' height='7' fill='%234d8dff'/%3E%3Crect y='9' width='7' height='7' fill='%232ee68a'/%3E%3Crect x='9' y='9' width='7' height='7' fill='%23ff4f8b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#0c0d12;--win:#262932;--hi:#454a57;--lo:#101217;--dk:#05060a;--paper:#15171d;--ink:#eceef3;--ink2:#c4c8d2;--muted:#9aa1b0;--rule:#2c303a;
+--bar:linear-gradient(90deg,#6d28d9,#db2777);--nascar:#ff8a3d;--football:#4d8dff;--soccer:#2ee68a;--basketball:#ff4f8b;--other:#a78bfa}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+*{font-variant-ligatures:none !important;font-feature-settings:"liga" 0,"clig" 0,"calt" 0,"dlig" 0 !important}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--desk) radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/4px 4px;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px dotted #fff;outline-offset:2px}
+.px{font-family:'Pixelify Sans',monospace}
+.wrap{flex:1;padding:22px 3vw 30px}
+.inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+/* desktop icons */
+.icons{display:flex;flex-wrap:wrap;gap:4px 12px}
+.ico{width:96px;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;background:none;border:1px solid transparent;text-decoration:none;color:#fff}
+.ico[aria-current=true]{background:rgba(109,40,217,.35);border:1px dotted #fff}
+.ico span{font:15px/1.15 'Pixelify Sans',monospace;text-align:center;text-shadow:1px 1px 0 #000}
+/* windows */
+.cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.main{flex:999 1 640px}.side{flex:1 1 280px;display:flex;flex-direction:column;gap:18px}
+.win{background:var(--win);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:2px 2px 0 #000;padding:3px}
+.bar{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 10px;background:var(--bar);color:#fff;font:16px 'Pixelify Sans',monospace}
+.bar .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl{width:22px;height:20px;background:var(--win);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);color:var(--ink);font:12px/1 Inter,sans-serif;padding:0;display:grid;place-items:center}
+.menu{display:flex;flex-wrap:wrap;gap:2px 18px;padding:6px 10px;font-size:14px;color:var(--ink2)}
+.well{background:var(--paper);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.body{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:30px}
+.btn{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;padding:0 22px;background:var(--win);color:var(--ink);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);outline:1px solid var(--dk);font-weight:600;text-decoration:none}
+.btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.tag{align-self:flex-start;font:14px 'Pixelify Sans',monospace;padding:4px 10px;color:#111}
+h1,h2{font-family:Archivo,sans-serif;margin:0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px;align-items:center}
+.hero h1{font-weight:900;font-size:clamp(36px,5vw,54px);line-height:1;letter-spacing:-1.5px;text-wrap:balance}
+.lede{margin:0;font-size:19px;color:var(--muted);max-width:44ch}
+.stack{display:flex;flex-direction:column;gap:14px}
+.pic{background:var(--win);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);padding:3px}
+.pic .bar{font-size:14px;padding:4px 8px}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1b1d24}
+hr.rule{border:0;height:2px;background:var(--rule);margin:0}
+h2.sec{font-weight:800;font-size:24px;letter-spacing:-.3px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:6px solid;background:#1b1d24}
+.card .k{font:14px 'Pixelify Sans',monospace}
+.card .h{font:800 22px/1.12 Archivo,sans-serif;letter-spacing:-.4px}
+.card .d{font-size:15px;color:var(--muted)}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);text-decoration:none}
+.row .h{font:800 21px/1.15 Archivo,sans-serif}
+.row .k{font:14px 'Pixelify Sans',monospace;white-space:nowrap}
+.empty{color:var(--muted);line-height:1.5;margin:0}
+.side .well{margin-top:3px;padding:14px;line-height:1.55}
+.side ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-weight:600;line-height:1.3}
+input[type=search]{width:100%;min-height:42px;padding:0 10px;font:16px Inter,sans-serif;background:var(--paper);color:var(--ink);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.results{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.results a{font-weight:600}
+/* article */
+.art{max-width:70ch}
+.art h1{font-weight:900;font-size:clamp(34px,4.6vw,50px);line-height:1.02;letter-spacing:-1.2px;margin:8px 0 12px;text-wrap:balance}
+.art .meta{font-size:14px;color:var(--muted)}
+.art p{font-size:18px;line-height:1.7;margin:0 0 18px}
+.art blockquote{margin:24px 0;padding:14px 18px;background:rgba(219,39,119,.12);border-left:5px solid #db2777;font:800 22px/1.3 Archivo,sans-serif}
+.art h2{font:800 28px/1.15 Archivo,sans-serif;letter-spacing:-.4px;margin:34px 0 12px}
+.art ol{font-size:18px;line-height:1.7;padding-left:24px;margin:0 0 18px}.art ol li{margin-bottom:10px}
+.art figure.inline{margin:28px 0}.art figure.inline img{aspect-ratio:16/9}
+.art .photo{margin:0 0 22px}
+.art .photo img{aspect-ratio:16/9}.pic.inline img{aspect-ratio:auto;object-fit:contain;max-height:none}
+/* taskbar */
+.task{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:6px;padding:4px 6px;background:var(--win);border-top:2px solid var(--hi)}
+.start{min-height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;background:var(--win);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:900 16px Archivo,sans-serif}
+.start[aria-expanded=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk);background:#1b1d24}
+.logo4{width:18px;height:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.tb{min-height:34px;display:inline-flex;align-items:center;padding:0 12px;font-size:14px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);background:#1b1d24;max-width:40vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.clock{min-height:34px;display:inline-flex;align-items:center;padding:0 12px;font-size:14px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);white-space:nowrap}
+.startmenu{position:fixed;left:6px;bottom:50px;z-index:30;width:min(300px,calc(100vw - 12px));display:flex}
+.startmenu[hidden]{display:none}
+.startmenu .stripe{width:30px;background:var(--bar);writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font:900 18px Archivo,sans-serif;padding:10px 4px;letter-spacing:1px}
+.startmenu ul{flex:1;list-style:none;margin:0;padding:4px;background:var(--win)}
+.startmenu li a,.startmenu li button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;text-decoration:none;background:none;border:0;text-align:left;font-size:15px}
+.startmenu li a:hover,.startmenu li button:hover{background:#6d28d9}
+.startmenu .sep{height:2px;margin:4px 6px;background:var(--lo);border-bottom:1px solid var(--hi)}
+.dot{width:10px;height:10px;flex:none}
+footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:600px){.ico{width:84px}.tb{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <nav class="icons" id="icons" aria-label="Sections"></nav>
+  <div class="cols">
+    <section class="main win" aria-labelledby="wt">
+      <div class="bar"><span class="t" id="wt">Tuff Calls</span><button class="ctl" id="homebtn" aria-label="Back to the front page" title="Front page">⌂</button></div>
+      <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>S</u>ports</span><span><u>H</u>elp</span></div>
+      <div class="well"><div class="body" id="view"></div></div>
+    </section>
+    <aside class="side">
+      <div class="win"><div class="bar"><span class="t">About.txt</span></div>
+        <div class="well">Tuff Calls covers NASCAR, football, soccer, basketball and whatever else is on. Straight takes and betting analysis, no hedging.</div></div>
+      <div class="win"><div class="bar"><span class="t">Find</span></div>
+        <div style="padding:12px"><label for="q" style="display:block;font-size:14px;color:var(--ink2);margin-bottom:8px">Search articles:</label>
+        <input id="q" type="search" placeholder="Team, driver, player…" autocomplete="off"><div class="results" id="results" aria-live="polite"></div></div></div>
+      <div class="win"><div class="bar"><span class="t">Latest articles</span></div><div class="well" id="latest"></div></div>
+      <a class="btn px" style="align-self:stretch;justify-content:center;font-weight:500;font-size:18px" href="/fm27/">FM27.exe — American pyramid database</a>
+      <a class="btn px" style="align-self:stretch;justify-content:center;font-weight:500;font-size:18px" href="https://tuff-calls.creator-spring.com/listing/tuff-calls-rebrand">Store.exe — shop Tuff Calls gear</a>
+    </aside>
+  </div>
+</div></div>
+<footer>© <span id="yr"></span> Tuff Calls Media · Photos from Unsplash</footer>
+
+<div class="startmenu" id="startmenu" hidden>
+  <div class="stripe">TUFF CALLS</div>
+  <ul id="startlist"></ul>
+</div>
+<div class="task">
+  <button class="start" id="start" aria-expanded="false" aria-controls="startmenu"><span class="logo4" aria-hidden="true"><span style="background:var(--nascar)"></span><span style="background:var(--football)"></span><span style="background:var(--soccer)"></span><span style="background:var(--basketball)"></span></span>Start</button>
+  <span class="tb" id="tb">Tuff Calls</span>
+  <span style="flex:1"></span>
+  <span class="clock" id="clock"></span>
+</div>
+
+<script>
+{
+// ===== ADD ARTICLES HERE (newest first) =====
+// sport: "nascar", "football", "soccer", "basketball" or "other"
+// id: short-name-with-dashes (becomes the link: tuffcalls.com/#my-article)
+// img (optional): a photo link; leave it out to use the sport's photo
+// body: one string per paragraph. "## " = heading, "1. " = numbered list, "> " = pull quote,
+//   {img:"link", alt:"description", file:"name.jpg"} = photo in the article
+const ARTICLES = [
+  {"id": "nfl-qb-middle-class", "sport": "football", "date": "Dec 1, 2026", "read": "7 min", "title": "The NFL's Disappearing Quarterback Middle Class", "dek": "Too Good to Replace, Not Good Enough to Pay", "img": "/graphics/nfl-qb-cover.jpg", "alt": "14 NFL quarterbacks make over $45M a year, none make between $35M and $45M, and three make between $15M and $35M", "body": ["There is a massive problem that has been brewing for a while in the National Football League. There is no middle class when it comes to NFL quarterback contracts.", "There are 14 quarterbacks who make over $45 million annually, yet only three who make between $15 million and $45 million, and not a single one between $35 million and $45 million. That is a massive problem and a huge inhibitor for many teams trying to build complete rosters.", {"img": "/graphics/nfl-qb-missing-middle.jpg", "alt": "Every NFL quarterback making over $15M a year, grouped by contract value", "file": "qb_contracts.exe"}, "## Are Quarterbacks Really Worth That Much?", "Quarterback is certainly the most valuable position in football and perhaps in all of sports, but that's a debate for another day. Are they really worth as much as these contracts say they are?", "I would argue that, for the absolute elite of the elite, they usually are.", "Of the five highest-paid quarterbacks, four play for teams currently in the playoff picture, with only Dak Prescott of the Dallas Cowboys on the outside looking in. These teams are far from complete, but elite quarterback play has been enough to keep them afloat or, in the cases of the best in the AFC, make them Super Bowl contenders.", "## Baker Mayfield and the Price of Being Good", "When we get further down the list of the highest-paid quarterbacks, though, we see someone who recently signed a contract and is the reason I am writing this article today: Baker Mayfield.", "I think Baker is a fine quarterback. He's someone who can get the job done with a great team around him, but certainly not someone who can carry an offense on his own. The problem is that he is now on a contract on par with some of the best quarterbacks in the league, making the same $55 million annually as Josh Allen and Joe Burrow.", "The Buccaneers seemingly felt that they had no choice but to pay up or be left without a quality option at the league's most important position.", "The problem is that every quarterback who plays at even an average level seems to need a contract right at the top of the league when their current deal runs out.", "Baker had some fine years for the Bucs, but that was when he was making $4 million per year and then $33 million, right in the range that I would hope a quarterback of his caliber would get.", "They had some success with Baker, winning the NFC South two years in a row before ultimately losing in the playoffs. I would consider those to be solid and ultimately successful seasons for them, but with this new deal, I don't see many solid seasons in their future.", "The full financial burden of Baker's extension hasn't even kicked in yet, and they are tied for the bottom of the worst division in football. Yikes…", "## Sam Darnold: The Poster Child of the Middle Class", "Remember how I said that there are only three quarterbacks in the NFL in the middle-class range? Let's visit the star pupil of that middle class: Sam Darnold.", "Darnold certainly has his flaws as a quarterback, and they are on full display this season, no doubt. However, his play last year was solid enough for the Seattle Seahawks to win a Super Bowl with him at quarterback.", "The Seahawks built an incredible roster around him, and he stepped in, played average to above-average football, and is now a Super Bowl champion.", "## How Darnold Ended Up in the Middle Class", "Let's dive into why he even got that contract in the first place, though, because in a more normal situation, he may have been re-signed by the Vikings at a number north of $45 million.", "1. He had two disastrous performances in arguably the most important games of his NFL career to that point, right before his contract expired.", "2. The Vikings drafted J.J. McCarthy to be their franchise quarterback the same year they signed Darnold in the first place, so Darnold was likely going to be a one-year rental no matter what happened.", "3. Darnold was considered a bust after his first few years in the league, and his final two games of the season scared teams into thinking those performances may have been more representative of who he was as a player.", "It took all of those factors, and yet Darnold still signed a contract worth $33.5 million annually in 2025. It took all of that to drag his value down to the middle class, and it worked spectacularly.", "He is the poster child for why the middle class needs to exist as a viable option for teams that don't have a game-changer at the position.", "## The Opportunity Cost", "Let's say you are building an NFL roster from scratch and you are given the option of having Baker Mayfield at $55 million per year or Sam Darnold at $33.5 million per year. Which are you taking?", "Even if you think Baker is the better quarterback, is he $21.5 million per year better than Sam Darnold? Because that is the question that needs to be asked.", "That difference in annual contract value could represent another quality starter or potentially multiple starters that you could add to your football team. Over the course of their respective three-year deals, that is a difference of $64.5 million in contract value.", {"img": "/graphics/nfl-baker-vs-darnold.jpg", "alt": "Baker Mayfield at $55M a year vs Sam Darnold at $33.5M, a $21.5M a year gap", "file": "same_paycheck.exe"}, "This is where the quarterback market makes absolutely no sense to me. The quarterbacks who need the most help around them are often getting paid nearly the same amount of money as the quarterbacks who need the least help around them.", "Patrick Mahomes and Josh Allen have shown throughout their careers that they can overcome deficiencies on their football teams. That doesn't mean that you shouldn't surround them with talent, but if there are holes on their roster, you can reasonably expect them to compensate for some of those shortcomings. That is why you pay them the money that you do.", "Can you expect the same out of Baker Mayfield? Can you expect the same out of every quarterback making north of $45 million per year? I certainly don't think so.", "So why are we giving these quarterbacks contracts that make it more difficult to provide them with the very things that they need to be successful?", "## The Fear of Quarterback Purgatory", "I don't necessarily blame the Buccaneers for giving Baker that contract, either. What were they supposed to do? Let him walk and hope that they find another quality starting quarterback somewhere? We have seen plenty of NFL franchises spend a decade or more trying to find an answer at the position.", "There is a legitimate fear of going back to that, and I think agents know that better than anyone.", "Put yourself in the shoes of an NFL general manager. You have a quarterback who has won you a couple of division titles, has the support of the locker room, and has proven that you can win football games with him.", "His agent walks into your office and wants $50 million or more per year. You can pay him, or you can go back to the drawing board at the most important position in football, potentially putting your own job on the line in the process.", "It isn't difficult to understand why so many general managers choose the former.", "But at some point, teams need to be willing to walk away. Having a starting-caliber quarterback is not the same thing as having a franchise quarterback, and having a franchise quarterback is not necessarily the same thing as having an elite quarterback.", "There should be a significant financial difference between those things.", "## The Rookie Contract Window", "We hear all the time about teams needing to take advantage of their quarterback's rookie contract window. Why is that? Because everyone understands how valuable it is to have competent quarterback play without dedicating an enormous portion of your salary cap to the position.", "My question is, why does that window need to close entirely when the quarterback signs his second contract?", "If a quarterback proves himself to be one of the best players in the NFL, by all means, pay him like it. But if a quarterback proves himself to be an average NFL starter, why can't a team pay him like an average NFL starter and continue building the roster that allowed him to be successful in the first place?", "Instead, we have created a market where teams are seemingly punished for developing a quarterback who is good, but not great. He is too good to move on from, but not good enough to justify what the market says he should be paid.", "That might be the worst position an NFL franchise can find itself in.", "## Bring Back the Middle Class", "I am not arguing that quarterbacks shouldn't get paid. If someone is willing to offer you $55 million per year to play football, you would be foolish not to take it. This isn't a criticism of Baker Mayfield for signing that contract, nor is it a criticism of any other quarterback who has managed to maximize his value.", "It is a criticism of a market that seemingly cannot differentiate between having a quality starting quarterback and having one of the best players in the sport.", "There should be nothing wrong with paying a quarterback $25 million, $30 million, or $35 million per year and building a great football team around him.", "Not every team is going to find its Patrick Mahomes or Josh Allen. There simply aren't 32 quarterbacks of that caliber in the world. Yet the current quarterback market seemingly expects teams to build their rosters financially as though there are.", "For the vast majority of NFL franchises that don't have access to an elite quarterback, building a complete football team around a reasonably priced, competent quarterback might be their best path to winning a Super Bowl.", "The Seattle Seahawks have already shown that there is another way to do it.", "The rest of the league should be paying attention."]},
+  // {id:"my-first-article", sport:"nascar", date:"Dec 1, 2026", read:"5 min",
+  //  title:"My Headline Here", dek:"One-line summary under the headline.",
+  //  body:["First paragraph.", "> A pull quote.", "Another paragraph."]},
+];
+
+const U = id => w => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const HERO = U('1431324155629-1a6deb1dec8d');
+const SPORTS = [
+  {k:'nascar', n:'NASCAR', c:'var(--nascar)', img:U('1771979407989-8272af46af9b'), alt:'A full field of stock cars on the front stretch', d:'Race picks, betting analysis and hot takes.'},
+  {k:'football', n:'Football', c:'var(--football)', img:U('1566577739112-5180d4bf9390'), alt:'A football resting on the yard line', d:'Weekend slates and the lines I think are wrong.'},
+  {k:'soccer', n:'Soccer', c:'var(--soccer)', img:U('1767916732786-a83902ffc25c'), alt:'A packed soccer stadium at night', d:'Leagues and tournaments from around the world.'},
+  {k:'basketball', n:'Basketball', c:'var(--basketball)', img:U('1546519638-68e109498ffc'), alt:'A basketball dropping through the net', d:'Overreactions, graded, plus the bets worth making.'},
+  {k:'other', n:'Other sports', c:'var(--other)', img:U('1632946269126-0f8edbe8b068'), alt:'A golf ball near the pin', d:'Hockey, baseball, golf and whatever else is on.'}
+];
+const STORE = 'https://tuff-calls.creator-spring.com/listing/tuff-calls-rebrand';
+const FM27 = '/fm27/';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const sp = k => SPORTS.find(s => s.k === k) || SPORTS[4];
+const count = k => ARTICLES.filter(a => a.sport === k).length;
+const plural = n => n === 1 ? '1 article' : n + ' articles';
+const folder = c => `<svg width="48" height="40" viewBox="0 0 24 20" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h8l2 2h12v14H1Z" fill="${c}" stroke="#000" stroke-width="1"/><path d="M1 7h22" stroke="#000"/><rect x="2" y="8" width="20" height="2" fill="#fff" opacity=".3"/></svg>`;
+const imgOf = a => a.img ? esc(a.img) : sp(a.sport).img(1200);
+
+// desktop icons + start menu
+const ICONS = [{h:'', n:'Front Page', c:'#f5d76e'}, ...SPORTS.map(s => ({h:'sport-'+s.k, n:s.n, c:s.c}))];
+$('icons').innerHTML = ICONS.map(i => `<a class="ico" href="#${i.h}" data-h="${i.h}">${folder(i.c)}<span>${esc(i.n)}</span></a>`).join('') +
+  `<a class="ico" href="${FM27}">${folder('#2ee68a')}<span>FM27 Database</span></a>` +
+  `<a class="ico" href="${STORE}">${folder('#d9d9d9')}<span>Store</span></a>`;
+$('startlist').innerHTML = ICONS.map(i => `<li><a href="#${i.h}"><span class="dot" style="background:${i.c}"></span>${esc(i.n)}</a></li>`).join('') +
+  `<li class="sep" role="separator"></li><li><a href="${FM27}"><span class="dot" style="background:#2ee68a"></span>FM27 Database</a></li><li><a href="${STORE}"><span class="dot" style="background:#d9d9d9"></span>Store</a></li>`;
+const sm = $('startmenu'), sb = $('start');
+const closeStart = () => { sm.hidden = true; sb.setAttribute('aria-expanded','false'); };
+sb.addEventListener('click', e => { e.stopPropagation(); const open = sm.hidden; sm.hidden = !open; sb.setAttribute('aria-expanded', String(open)); });
+document.addEventListener('click', e => { if (!sm.contains(e.target)) closeStart(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStart(); });
+$('homebtn').addEventListener('click', () => { location.hash = ''; });
+
+function cardSport(s){
+  return `<a class="card" href="#sport-${s.k}"><img src="${s.img(800)}" alt="${esc(s.alt)}" loading="lazy" style="border-color:${s.c}">
+    <span class="k" style="color:${s.c}">${count(s.k) ? plural(count(s.k)) : 'No articles yet'}</span><span class="h">${esc(s.n)}</span><span class="d">${esc(s.d)}</span></a>`;
+}
+function rowArticle(a){
+  const s = sp(a.sport);
+  return `<a class="row" href="#${esc(a.id)}"><span><span class="k" style="color:${s.c};display:block">${esc(s.n)}</span><span class="h">${esc(a.title)}</span></span><span class="k" style="color:var(--muted)">${esc(a.date)}</span></a>`;
+}
+function setTitle(t){ $('wt').textContent = t; $('tb').textContent = t; document.title = t === 'Tuff Calls' ? 'Tuff Calls' : t + ' · Tuff Calls'; }
+
+function home(){
+  setTitle('Tuff Calls');
+  const top = ARTICLES[0];
+  let html;
+  if (top) {
+    const s = sp(top.sport);
+    html = `<article class="hero"><div class="stack">
+      <span class="tag" style="background:${s.c}">${esc(s.n)} · Featured article</span>
+      <h1>${esc(top.title)}</h1><p class="lede">${esc(top.dek)}</p>
+      <span style="font-size:14px;color:var(--muted)">By: Chance Durheim · ${esc(top.date)} · ${esc(top.read)} read</span>
+      <a class="btn" href="#${esc(top.id)}">Read article</a></div>
+      <div class="pic"><div class="bar">${esc(top.id)}.jpg</div><img src="${imgOf(top)}" alt="${esc(top.alt || s.alt)}"></div></article>
+      <hr class="rule"><section><h2 class="sec">Latest articles</h2><div class="list">${ARTICLES.slice(1, 7).map(rowArticle).join('') || '<p class="empty">More articles coming soon.</p>'}</div></section>`;
+  } else {
+    html = `<article class="hero"><div class="stack">
+      <span class="tag" style="background:var(--soccer)">Now live · first articles coming soon</span>
+      <h1>Welcome to Tuff Calls.</h1>
+      <p class="lede">Takes on NASCAR, football, soccer, basketball and whatever else is on. Straight takes and betting analysis. The first articles drop soon.</p>
+      <a class="btn" href="${STORE}">Shop Tuff Calls gear</a></div>
+      <div class="pic"><div class="bar">welcome.jpg</div><img src="${HERO(1400)}" alt="A floodlight over a night game"></div></article>`;
+  }
+  html += `<hr class="rule"><section><h2 class="sec">Sports</h2><div class="grid">${SPORTS.map(cardSport).join('')}</div></section>`;
+  html += `<hr class="rule"><section class="hero"><div class="stack"><span class="tag" style="background:var(--soccer)">Free download · Football Manager 27</span>
+    <h2 class="sec" style="font-size:30px;margin:0">The American pyramid database</h2>
+    <p class="lede">MLS with promotion and relegation, 827 clubs across five tiers, every club with its own story.</p>
+    <a class="btn" href="${FM27}">Get the database</a></div></section>`;
+  return html;
+}
+function sportView(k){
+  const s = sp(k), list = ARTICLES.filter(a => a.sport === s.k);
+  setTitle(s.n);
+  return `<div class="hero"><div class="stack"><span class="tag" style="background:${s.c}">${list.length ? plural(list.length) : 'No articles yet'}</span>
+    <h1>${esc(s.n)}</h1><p class="lede">${esc(s.d)}</p><a class="btn" href="#">← Front page</a></div>
+    <div class="pic"><div class="bar">${s.k}.jpg</div><img src="${s.img(1200)}" alt="${esc(s.alt)}"></div></div>
+    <hr class="rule"><section><h2 class="sec">Articles</h2><div class="list">${list.map(rowArticle).join('') || '<p class="empty">This folder is empty. New articles will show up here as soon as they\'re posted.</p>'}</div></section>`;
+}
+function renderBody(b){
+  let out = '', ol = [];
+  const flush = () => { if (ol.length) { out += `<ol>${ol.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; ol = []; } };
+  for (const p of b) {
+    if (typeof p === 'object') { flush(); out += `<figure class="pic inline"><div class="bar">${esc(p.file || 'photo.jpg')}</div><img src="${esc(p.img)}" alt="${esc(p.alt || '')}" loading="lazy"></figure>`; continue; }
+    const m = p.match(/^\d+\.\s+(.*)/);
+    if (m) { ol.push(m[1]); continue; }
+    flush();
+    if (p.startsWith('## ')) out += `<h2>${esc(p.slice(3))}</h2>`;
+    else if (p.startsWith('> ')) out += `<blockquote>${esc(p.slice(2))}</blockquote>`;
+    else out += `<p>${esc(p)}</p>`;
+  }
+  flush();
+  return out;
+}
+function articleView(a){
+  const s = sp(a.sport), i = ARTICLES.indexOf(a), older = ARTICLES[i+1], newer = ARTICLES[i-1];
+  setTitle(a.title);
+  return `<article class="art"><span class="tag" style="background:${s.c}">${esc(s.n)}</span>
+    <h1>${esc(a.title)}</h1><p class="lede" style="margin-bottom:10px">${esc(a.dek)}</p>
+    <div class="meta">By: Chance Durheim · ${esc(a.date)} · ${esc(a.read)} read</div></article>
+    <figure class="pic photo art" style="margin:0"><div class="bar">${esc(a.id)}.jpg</div><img src="${imgOf(a)}" alt="${esc(a.alt || s.alt)}"></figure>
+    <div class="art">${renderBody(a.body)}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#">← Front page</a><a class="btn" href="#sport-${s.k}">More ${esc(s.n)}</a>
+    ${older ? `<a class="btn" href="#${esc(older.id)}">Older article</a>` : ''}${newer ? `<a class="btn" href="#${esc(newer.id)}">Newer article</a>` : ''}</div>`;
+}
+function latest(){
+  $('latest').innerHTML = ARTICLES.length
+    ? `<ol>${ARTICLES.slice(0,5).map(a => `<li><a href="#${esc(a.id)}">${esc(a.title)}</a></li>`).join('')}</ol>`
+    : `<p class="empty">This folder is empty. New articles will show up here as soon as they're posted.</p>`;
+}
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const a = ARTICLES.find(x => x.id === h);
+  let cur = '';
+  if (a) { $('view').innerHTML = articleView(a); cur = 'sport-' + a.sport; }
+  else if (h.startsWith('sport-')) { $('view').innerHTML = sportView(h.slice(6)); cur = h; }
+  else { $('view').innerHTML = home(); }
+  document.querySelectorAll('.ico[data-h]').forEach(el => el.setAttribute('aria-current', String(el.dataset.h === cur)));
+  closeStart();
+  if (h) document.querySelector('.main').scrollIntoView({block:'start'});
+}
+$('q').addEventListener('input', () => {
+  const t = $('q').value.trim().toLowerCase();
+  if (!t) { $('results').innerHTML = ''; return; }
+  const hits = ARTICLES.filter(a => (a.title + ' ' + a.dek + ' ' + a.body.filter(x => typeof x === 'string').join(' ') + ' ' + sp(a.sport).n).toLowerCase().includes(t));
+  $('results').innerHTML = hits.length ? hits.slice(0,8).map(a => `<a href="#${esc(a.id)}">${esc(a.title)}</a>`).join('')
+    : `<p class="empty">${ARTICLES.length ? 'No articles match that search.' : 'No articles yet. Check back soon.'}</p>`;
+});
+function tick(){ const d = new Date(); $('clock').textContent = d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+tick(); setInterval(tick, 15000);
+$('yr').textContent = new Date().getFullYear();
+window.addEventListener('hashchange', route);
+latest(); route();
+}
+</script>
+</body>
+</html>

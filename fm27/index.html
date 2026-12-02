@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The American Pyramid · FM27 Database · Tuff Calls</title>
+<meta name="description" content="A free Football Manager 27 database: MLS with promotion and relegation, 827 American clubs across five tiers, full squads and a story for every club.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='7' height='7' fill='%23ff8a3d'/%3E%3Crect x='9' width='7' height='7' fill='%234d8dff'/%3E%3Crect y='9' width='7' height='7' fill='%232ee68a'/%3E%3Crect x='9' y='9' width='7' height='7' fill='%23ff4f8b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#0c0d12;--win:#262932;--hi:#454a57;--lo:#101217;--dk:#05060a;--paper:#15171d;--ink:#eceef3;--ink2:#c4c8d2;--muted:#9aa1b0;--rule:#2c303a;
+--bar:linear-gradient(90deg,#6d28d9,#db2777);--green:#2ee68a;--blue:#4d8dff;--orange:#ff8a3d;--pink:#ff4f8b;--violet:#a78bfa}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+*{font-variant-ligatures:none !important;font-feature-settings:"liga" 0,"clig" 0,"calt" 0,"dlig" 0 !important}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--desk) radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/4px 4px;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px dotted #fff;outline-offset:2px}
+.wrap{flex:1;padding:22px 3vw 30px}
+.inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.icons{display:flex;flex-wrap:wrap;gap:4px 12px}
+.ico{width:96px;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;border:1px solid transparent;text-decoration:none;color:#fff}
+.ico[aria-current=true]{background:rgba(109,40,217,.35);border:1px dotted #fff}
+.ico span{font:15px/1.15 'Pixelify Sans',monospace;text-align:center;text-shadow:1px 1px 0 #000}
+.cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.main{flex:999 1 640px}.side{flex:1 1 280px;display:flex;flex-direction:column;gap:18px}
+.win{background:var(--win);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:2px 2px 0 #000;padding:3px}
+.bar{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 10px;background:var(--bar);color:#fff;font:16px 'Pixelify Sans',monospace}
+.bar .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl{width:22px;height:20px;background:var(--win);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);color:var(--ink);font:12px/1 Inter,sans-serif;padding:0;display:grid;place-items:center;text-decoration:none}
+.menu{display:flex;flex-wrap:wrap;gap:2px 18px;padding:6px 10px;font-size:14px;color:var(--ink2)}
+.menu a{text-decoration:none}.menu a:hover{text-decoration:underline}
+.well{background:var(--paper);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.body{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:30px}
+.btn{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 22px;background:var(--win);color:var(--ink);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);outline:1px solid var(--dk);font-weight:600;text-decoration:none}
+.btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.btn.go{background:#1d6b47;border-color:#3fbf86 #0a2a1b #0a2a1b #3fbf86}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.tag{align-self:flex-start;font:14px 'Pixelify Sans',monospace;padding:4px 10px;color:#111}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0}
+h1{font-weight:900;font-size:clamp(36px,5vw,54px);line-height:1;letter-spacing:-1.5px;text-wrap:balance}
+h2.sec{font-weight:800;font-size:24px;letter-spacing:-.3px;margin-bottom:14px}
+h3{font-weight:800;font-size:19px;letter-spacing:-.2px}
+.lede{margin:0;font-size:19px;color:var(--muted);max-width:52ch}
+.stack{display:flex;flex-direction:column;gap:14px}
+hr.rule{border:0;height:2px;background:var(--rule);margin:0}
+p{margin:0}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:70ch;font-size:17px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.feat{padding:14px;border-left:5px solid;background:rgba(255,255,255,.03)}
+.feat b{display:block;font:800 17px/1.25 Archivo,sans-serif;margin-bottom:4px}
+.feat span{color:var(--ink2);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--rule);vertical-align:top}
+th{font:14px 'Pixelify Sans',monospace;color:var(--muted);font-weight:500}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+input[type=search],select{min-height:44px;padding:0 10px;font:16px Inter,sans-serif;background:var(--paper);color:var(--ink);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+input[type=search]{flex:1 1 240px}
+select{flex:0 1 auto;max-width:100%}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule);text-decoration:none}
+.row .h{font:800 19px/1.15 Archivo,sans-serif}
+.row .s{font-size:14px;color:var(--muted)}
+.row .k{font:14px 'Pixelify Sans',monospace;white-space:nowrap}
+.sw{display:flex;width:22px;height:30px;border:1px solid #000;flex:none}
+.sw i{flex:1}
+.more{align-self:center}
+.empty{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid var(--rule)}
+.fact .l{display:block;font:14px 'Pixelify Sans',monospace;color:var(--muted);margin-bottom:2px}
+.fact .v{font-weight:500;color:var(--ink2)}
+ul.clean{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.6}
+code{font:15px/1.5 ui-monospace,Consolas,monospace;background:#0b0c10;border:1px solid var(--rule);padding:2px 6px;word-break:break-all}
+.note{padding:14px 16px;background:rgba(77,141,255,.1);border-left:5px solid var(--blue);font-size:15px}
+.side .well{margin-top:3px;padding:14px;line-height:1.55;font-size:15px}
+.side ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-weight:600;line-height:1.3}
+.derby{padding:14px 0;border-top:1px solid var(--rule)}
+.derby b{font:800 19px Archivo,sans-serif}
+.derby .s{display:block;font-size:14px;color:var(--muted);margin:2px 0 6px}
+.task{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:6px;padding:4px 6px;background:var(--win);border-top:2px solid var(--hi)}
+.start{min-height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;background:var(--win);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:900 16px Archivo,sans-serif;text-decoration:none}
+.logo4{width:18px;height:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.tb{min-height:34px;display:inline-flex;align-items:center;padding:0 12px;font-size:14px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);background:#1b1d24;max-width:40vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.clock{min-height:34px;display:inline-flex;align-items:center;padding:0 12px;font-size:14px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);white-space:nowrap}
+footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:600px){.ico{width:84px}.tb{display:none}.row{grid-template-columns:auto minmax(0,1fr)}.row .k{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+  <nav class="icons" id="icons" aria-label="Sections"></nav>
+  <div class="cols">
+    <section class="main win" aria-labelledby="wt">
+      <div class="bar"><span class="t" id="wt">FM27 Database</span><a class="ctl" href="/" aria-label="Back to Tuff Calls" title="Tuff Calls front page">⌂</a></div>
+      <div class="menu"><a href="#">Overview</a><a href="#install">Install</a><a href="#clubs">Clubs</a><a href="#derbies">Derbies</a></div>
+      <div class="well"><div class="body" id="view"><p class="empty">Loading…</p></div></div>
+    </section>
+    <aside class="side">
+      <div class="win"><div class="bar"><span class="t">Download.exe</span></div>
+        <div class="well stack" id="dl"></div></div>
+      <div class="win"><div class="bar"><span class="t">Find a club</span></div>
+        <div style="padding:12px"><label for="q" style="display:block;font-size:14px;color:var(--ink2);margin-bottom:8px">Club, town or state:</label>
+        <input id="q" type="search" placeholder="Ellendale, Kansas City, TX…" autocomplete="off" style="width:100%"><div id="results" class="stack" style="gap:6px;margin-top:10px" aria-live="polite"></div></div></div>
+      <div class="win"><div class="bar"><span class="t">Readme.txt</span></div>
+        <div class="well">Built by Chance at Tuff Calls in the FM27 Pre-Game Editor. Everything here, from the clubs and owners to the histories and players, is a made-up American soccer universe for Football Manager. Free to download and play.</div></div>
+    </aside>
+  </div>
+</div></div>
+<footer>© <span id="yr"></span> Tuff Calls Media · Fan-made, not affiliated with Sports Interactive, SEGA or MLS</footer>
+<div class="task">
+  <a class="start" href="/"><span class="logo4" aria-hidden="true"><span style="background:var(--orange)"></span><span style="background:var(--blue)"></span><span style="background:var(--green)"></span><span style="background:var(--pink)"></span></span>Tuff Calls</a>
+  <span class="tb" id="tb">FM27 Database</span>
+  <span style="flex:1"></span>
+  <span class="clock" id="clock"></span>
+</div>
+
+<script>
+{
+// ===== DOWNLOAD LINKS: paste the share links between the quotes =====
+const LINKS = {
+  database: 'https://drive.google.com/file/d/17dXalvBto9UZVxRsf3E_DX91-88JiAHe/view?usp=drive_link',   // MLS Pro-Rel Rosters v29.fmf
+  addon: 'https://drive.google.com/file/d/1-87Ua0bHS20v-bhKAnbyccVMnYmC6JJA/view?usp=drive_link'       // logos + kits add-on (.zip)
+};
+const VERSION = 'v29';
+const UPDATED = 'December 1, 2026';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const folder = c => `<svg width="48" height="40" viewBox="0 0 24 20" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h8l2 2h12v14H1Z" fill="${c}" stroke="#000" stroke-width="1"/><path d="M1 7h22" stroke="#000"/><rect x="2" y="8" width="20" height="2" fill="#fff" opacity=".3"/></svg>`;
+const TIER = {1:'MLS',2:'Super Conference',3:'League One',4:'League Two',5:'District League'};
+const TC = {1:'var(--orange)',2:'var(--pink)',3:'var(--blue)',4:'var(--green)',5:'var(--violet)'};
+const STATES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+let CLUBS = [], BY = {}, DERBIES = [];
+
+// desktop icons
+const ICONS = [{h:'', n:'Overview', c:'#f5d76e'}, {h:'install', n:'Install guide', c:'#4d8dff'}, {h:'clubs', n:'Clubs', c:'#2ee68a'}, {h:'derbies', n:'Derbies', c:'#ff4f8b'}];
+$('icons').innerHTML = `<a class="ico" href="/">${folder('#d9d9d9')}<span>Tuff Calls</span></a>` +
+  ICONS.map(i => `<a class="ico" href="#${i.h}" data-h="${i.h}">${folder(i.c)}<span>${esc(i.n)}</span></a>`).join('');
+
+function dlButton(url, label, size){
+  return url ? `<a class="btn go" href="${esc(url)}" rel="noopener">⬇ ${label}</a><span style="font-size:13px;color:var(--muted);margin-top:-8px">${size}</span>`
+             : `<a class="btn" aria-disabled="true">⬇ ${label}</a><span style="font-size:13px;color:var(--muted);margin-top:-8px">Download link coming soon</span>`;
+}
+$('dl').innerHTML = `<p style="margin:0"><b>${VERSION}</b> · updated ${UPDATED}</p>
+  ${dlButton(LINKS.database, 'Database (.fmf)', '7 MB · required')}
+  ${dlButton(LINKS.addon, 'Logos + kits add-on', 'Optional · large download from Google Drive')}
+  <a href="#install" style="font-weight:600">How to install →</a>`;
+
+function setTitle(t){ $('wt').textContent = t; $('tb').textContent = t; document.title = t + ' · Tuff Calls'; }
+const swatch = c => `<span class="sw" aria-hidden="true">${(c.cols && c.cols.length ? c.cols.slice(0,2) : ['#3a3f4b','#22252d']).map(x => `<i style="background:${esc(x)}"></i>`).join('')}</span>`;
+const where = c => `${esc(c.city)}, ${esc(c.state)}`;
+const rowClub = c => `<a class="row" href="#club-${esc(c.key)}">${swatch(c)}<span><span class="h">${esc(c.name)}</span><span class="s" style="display:block">${where(c)} · ${esc(c.league)}</span></span><span class="k" style="color:${TC[c.tier]}">${TIER[c.tier]}</span></a>`;
+
+function overview(){
+  setTitle('FM27 Database');
+  const counts = [1,2,3,4,5].map(t => {
+    const cs = CLUBS.filter(c => c.tier === t), leagues = new Set(cs.map(c => c.league));
+    return {t, n: cs.length, l: leagues.size};
+  });
+  const tierText = {1:'One national table, no conferences', 2:'Four regional Super Conferences of 24', 3:'Sixteen regional leagues of 16', 4:'Sixteen regional leagues of 12, playing each other three times', 5:'Sixteen regional District Leagues of 16'};
+  return `<div class="stack">
+    <span class="tag" style="background:var(--green)">Free download · Football Manager 27 · ${VERSION}</span>
+    <h1>The American Pyramid</h1>
+    <p class="lede">What if American soccer worked like England? MLS with promotion and relegation, five tiers, ${CLUBS.length} clubs from Anchorage to Key West, and a story behind every one of them.</p>
+    <div class="btns"><a class="btn go" href="#install">Download &amp; install</a><a class="btn" href="#clubs">Browse the clubs</a></div></div>
+  <hr class="rule">
+  <section><h2 class="sec">What's in it</h2><div class="grid">
+    <div class="feat" style="border-color:var(--orange)"><b>Promotion and relegation</b><span>MLS plays as a single table and sits on top of a full five-tier pyramid. Clubs go up and down every season.</span></div>
+    <div class="feat" style="border-color:var(--pink)"><b>${CLUBS.length} clubs, every state</b><span>Real MLS and USL sides plus hundreds of new clubs in real towns, spread out so most fans have a club near home.</span></div>
+    <div class="feat" style="border-color:var(--blue)"><b>Full squads everywhere</b><span>Every club starts with a real squad: about 60% American, with players from all over the world, including a few from places you'd never expect.</span></div>
+    <div class="feat" style="border-color:var(--green)"><b>Characters, not regens</b><span>Each League One and League Two club has a cult hero leading the line, plus 8–12 character players: hotheads, iron men, set-piece specialists, wasted talents and more.</span></div>
+    <div class="feat" style="border-color:var(--violet)"><b>No salary caps</b><span>The money works like England. League One and League Two clubs are professional, with prize and TV money to match.</span></div>
+    <div class="feat" style="border-color:#f5d76e"><b>The whole pyramid in the Open Cup</b><span>Every club enters the U.S. Open Cup, from MLS down to the District Leagues. No Leagues Cup.</span></div>
+    <div class="feat" style="border-color:var(--orange)"><b>English-style rules</b><span>Squads of 25 with under-21s exempt, home-grown quotas, 5- and 10-yellow-card bans, and 3 subs from a 7-man bench.</span></div>
+    <div class="feat" style="border-color:var(--pink)"><b>Rivalries and lore</b><span>Hundreds of derbies, many built on real town and state feuds, plus owners, stadiums, club songs and histories.</span></div>
+  </div></section>
+  <hr class="rule">
+  <section><h2 class="sec">The pyramid</h2><div class="tw"><table>
+    <thead><tr><th>Tier</th><th>Level</th><th>Format</th><th>Clubs</th></tr></thead>
+    <tbody>${counts.map(x => `<tr><td class="n" style="color:${TC[x.t]};font-weight:700">${x.t}</td><td><a href="#clubs/${x.t}">${TIER[x.t]}</a></td><td>${tierText[x.t]}</td><td class="n">${x.n}</td></tr>`).join('')}</tbody>
+  </table></div></section>
+  <hr class="rule">
+  <section><h2 class="sec">Fiercest derbies</h2><div class="list">${DERBIES.slice(0,4).map(derbyRow).join('')}</div>
+    <a class="btn" href="#derbies" style="margin-top:14px">All the big derbies</a></section>`;
+}
+function derbyRow(d){
+  const a = CLUBS.find(c => c.name === d.a), b = CLUBS.find(c => c.name === d.b);
+  const link = (c, n) => c ? `<a href="#club-${esc(c.key)}">${esc(n)}</a>` : esc(n);
+  return `<div class="derby"><b>${esc(d.n.charAt(0).toUpperCase() + d.n.slice(1))}</b><span class="s">${link(a, d.a)} vs ${link(b, d.b)}${d.dist ? ' · ' + esc(d.dist) : ''}</span><p>${esc(d.story)}</p></div>`;
+}
+function derbies(){
+  setTitle('Derbies');
+  return `<div class="stack"><span class="tag" style="background:var(--pink)">Rivalries</span><h1>The big derbies</h1>
+    <p class="lede">The twelve hottest rivalries in the pyramid. Every club page lists its own rivals too.</p></div>
+    <section class="list">${DERBIES.map(derbyRow).join('')}</section>`;
+}
+function install(){
+  setTitle('Install guide');
+  return `<div class="stack"><span class="tag" style="background:var(--blue)">Install guide</span><h1>How to install</h1>
+    <p class="lede">About two minutes. You need Football Manager 27 on PC or Mac, and you'll start a new career with it.</p></div>
+  <section><h2 class="sec">1. The database</h2><ol class="steps">
+    <li>Download the database file, <code>MLS Pro-Rel Rosters ${VERSION}.fmf</code>.</li>
+    <li>Move it into your FM27 <b>editor data</b> folder. If the folder isn't there, create it.<br>
+      Windows: <code>Documents\\Sports Interactive\\Football Manager 27\\editor data</code><br>
+      Mac: <code>~/Library/Application Support/Sports Interactive/Football Manager 27/editor data</code></li>
+    <li>Open FM27 and start a <b>new career</b>. In the database options, make sure <b>MLS Pro-Rel Rosters ${VERSION}</b> is ticked under editor data files.</li>
+    <li>Load <b>United States</b> as a playable nation and pick your club.</li>
+  </ol>
+  <p class="note" style="margin-top:18px">It only works in a new save, not an existing one. Have another editor file ticked? Untick it first so the two don't clash.</p></section>
+  <hr class="rule">
+  <section><h2 class="sec">2. Logos and kits (optional)</h2><ol class="steps">
+    <li>Download the add-on from Google Drive and unzip it. It's a big file, so Drive will say it can't scan it for viruses; click <b>Download anyway</b>.</li>
+    <li>Move the folders inside into your FM27 <b>graphics</b> folder. If the folder isn't there, create it.<br>
+      Windows: <code>Documents\\Sports Interactive\\Football Manager 27\\graphics</code><br>
+      Mac: <code>~/Library/Application Support/Sports Interactive/Football Manager 27/graphics</code></li>
+    <li>Restart FM27. If the logos or kits don't show up, clear the game's cache in <b>Preferences</b> and restart again.</li>
+  </ol>
+  <p class="note" style="margin-top:18px">The add-on covers the new clubs created for this database. For real clubs, use whatever logo pack you already have.</p></section>
+  <hr class="rule">
+  <section><h2 class="sec">Updates</h2><p class="prose">New versions get posted here. A big official FM27 data update can sometimes break editor files; if the database stops loading after a patch, check back for a fixed version.</p></section>`;
+}
+function clubs(tier){
+  setTitle('Clubs');
+  const leagues = [...new Set(CLUBS.map(c => c.tier + '|' + c.league))].sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
+  return `<div class="stack"><span class="tag" style="background:var(--green)">${CLUBS.length} clubs</span><h1>The clubs</h1>
+    <p class="lede">Every club in the database, with its history, owner, ground and rivals.</p></div>
+  <section class="stack"><div class="tools">
+    <input type="search" id="cq" placeholder="Search club, town or state" aria-label="Search clubs">
+    <select id="ct" aria-label="Level"><option value="">All levels</option>${[1,2,3,4,5].map(t => `<option value="${t}"${String(tier) === String(t) ? ' selected' : ''}>${TIER[t]}</option>`).join('')}</select>
+    <select id="cl" aria-label="League"><option value="">All leagues</option>${leagues.map(x => `<option value="${esc(x.split('|')[1])}">${esc(x.split('|')[1])}</option>`).join('')}</select>
+  </div><p id="cn" class="empty" style="font-size:14px"></p><div class="list" id="clist"></div></section>`;
+}
+let shown = 60;
+function drawClubs(reset){
+  if (reset) shown = 60;
+  const q = ($('cq').value || '').trim().toLowerCase(), t = $('ct').value, l = $('cl').value;
+  const hits = CLUBS.filter(c => (!t || String(c.tier) === t) && (!l || c.league === l) &&
+    (!q || (c.name + ' ' + c.city + ' ' + c.state + ' ' + (STATES[c.state] || '') + ' ' + (c.nick || '')).toLowerCase().includes(q)))
+    .sort((a,b) => a.tier - b.tier || a.league.localeCompare(b.league) || a.name.localeCompare(b.name));
+  $('cn').textContent = hits.length === 1 ? '1 club' : hits.length + ' clubs';
+  $('clist').innerHTML = hits.slice(0, shown).map(rowClub).join('') +
+    (hits.length > shown ? `<button class="btn more" id="cmore" style="margin-top:14px">Show more (${hits.length - shown} left)</button>` : '') ||
+    '<p class="empty">No clubs match that search.</p>';
+  const m = $('cmore'); if (m) m.onclick = () => { shown += 120; drawClubs(); };
+}
+function club(c){
+  setTitle(c.name);
+  const fact = (l, v) => v ? `<div class="fact"><span class="l">${l}</span><span class="v">${v}</span></div>` : '';
+  const league = CLUBS.filter(x => x.league === c.league && x.key !== c.key).sort((a,b) => a.name.localeCompare(b.name));
+  return `<div class="stack">
+    <span class="tag" style="background:${TC[c.tier]}">Tier ${c.tier} · ${esc(c.league)}</span>
+    <h1>${esc(c.name)}</h1>
+    <p class="lede">${c.nick ? esc(c.nick) + ' · ' : ''}${esc(c.city)}, ${esc(STATES[c.state] || c.state)}</p></div>
+  <div class="facts">
+    ${fact('Founded', esc(c.founded))}
+    ${fact('Ground', esc(c.stadium) + (c.cap ? ` (${Number(c.cap).toLocaleString('en-US')})` : ''))}
+    ${fact('Colors', c.cols && c.cols.length ? `<span style="display:inline-flex;gap:4px;vertical-align:middle">${c.cols.map(x => `<i style="display:inline-block;width:18px;height:18px;border:1px solid #000;background:${esc(x)}"></i>`).join('')}</span>` : '')}
+    ${fact('Owner', esc(c.owner))}
+  </div>
+  <section class="prose"><h2 class="sec" style="margin:0">History</h2>${c.story.map(p => `<p>${esc(p)}</p>`).join('')}${c.moved ? `<p>${esc(c.moved)}</p>` : ''}</section>
+  <section class="facts">
+    ${fact('Finances', esc(c.fin))}
+    ${fact('2026 outlook', esc(c.outlook))}
+    ${c.song ? fact('Club song', esc(c.song)) : ''}
+  </section>
+  ${c.honours && c.honours.length ? `<section><h2 class="sec">Honours</h2><ul class="clean">${c.honours.map(h => `<li>${esc(h)}</li>`).join('')}</ul></section>` : ''}
+  ${c.rivals && c.rivals.length ? `<section><h2 class="sec">Rivals</h2><ul class="clean">${c.rivals.map(r => `<li>${BY[r.k] ? `<a href="#club-${esc(r.k)}"><b>${esc(r.n)}</b></a>` : `<b>${esc(r.n)}</b>`} · ${esc(r.d)}</li>`).join('')}</ul></section>` : ''}
+  <section><h2 class="sec">Also in the ${esc(c.league)}</h2><div class="list">${league.map(rowClub).join('')}</div></section>
+  <div class="btns"><a class="btn" href="#clubs">← All clubs</a><a class="btn" href="#">Overview</a></div>`;
+}
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  let cur = h.split(/[-/]/)[0];
+  if (h.startsWith('club-') && BY[h.slice(5)]) { $('view').innerHTML = club(BY[h.slice(5)]); cur = 'clubs'; }
+  else if (h === 'install') $('view').innerHTML = install();
+  else if (h === 'derbies') $('view').innerHTML = derbies();
+  else if (h.startsWith('clubs')) {
+    $('view').innerHTML = clubs(h.split('/')[1] || '');
+    ['cq','ct','cl'].forEach(id => $(id).addEventListener('input', () => drawClubs(true)));
+    drawClubs(true); cur = 'clubs';
+  }
+  else { $('view').innerHTML = overview(); cur = ''; }
+  document.querySelectorAll('.ico[data-h]').forEach(el => el.setAttribute('aria-current', String(el.dataset.h === cur)));
+  if (h) document.querySelector('.main').scrollIntoView({block:'start'});
+}
+$('q').addEventListener('input', () => {
+  const t = $('q').value.trim().toLowerCase();
+  if (!t) { $('results').innerHTML = ''; return; }
+  const hits = CLUBS.filter(c => (c.name + ' ' + c.city + ' ' + c.state + ' ' + (STATES[c.state] || '')).toLowerCase().includes(t)).slice(0, 8);
+  $('results').innerHTML = hits.length ? hits.map(c => `<a href="#club-${esc(c.key)}" style="font-weight:600">${esc(c.name)}</a>`).join('') : '<p class="empty">No clubs match.</p>';
+});
+function tick(){ $('clock').textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+tick(); setInterval(tick, 15000);
+$('yr').textContent = new Date().getFullYear();
+Promise.all([fetch('clubs.json').then(r => r.json()), fetch('derbies.json').then(r => r.json())]).then(([c, d]) => {
+  CLUBS = c; DERBIES = d; CLUBS.forEach(x => BY[x.key] = x);
+  window.addEventListener('hashchange', route); route();
+}).catch(() => { $('view').innerHTML = '<p class="empty">Couldn\'t load the club list. Refresh the page to try again.</p>'; });
+}
+</script>
+</body>
+</html>
