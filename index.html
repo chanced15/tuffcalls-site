@@ -107,7 +107,7 @@ footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}
     </section>
     <aside class="side">
       <div class="win"><div class="bar"><span class="t">About.txt</span></div>
-        <div class="well">Tuff Calls covers NASCAR, football, soccer, basketball and whatever else is on. Straight takes and betting analysis, no hedging.</div></div>
+        <div class="well">Tuff Calls covers NASCAR, football, soccer, basketball and whatever else is on. Straight takes and the stats behind them.</div></div>
       <div class="win"><div class="bar"><span class="t">Find</span></div>
         <div style="padding:12px"><label for="q" style="display:block;font-size:14px;color:var(--ink2);margin-bottom:8px">Search articles:</label>
         <input id="q" type="search" placeholder="Team, driver, player…" autocomplete="off"><div class="results" id="results" aria-live="polite"></div></div></div>
@@ -149,10 +149,10 @@ const ARTICLES = [
 const U = id => w => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 const HERO = U('1431324155629-1a6deb1dec8d');
 const SPORTS = [
-  {k:'nascar', n:'NASCAR', c:'var(--nascar)', img:U('1771979407989-8272af46af9b'), alt:'A full field of stock cars on the front stretch', d:'Race picks, betting analysis and hot takes.'},
-  {k:'football', n:'Football', c:'var(--football)', img:U('1566577739112-5180d4bf9390'), alt:'A football resting on the yard line', d:'Weekend slates and the lines I think are wrong.'},
+  {k:'nascar', n:'NASCAR', c:'var(--nascar)', img:U('1771979407989-8272af46af9b'), alt:'A full field of stock cars on the front stretch', d:'Cup Series takes, stats and storylines.'},
+  {k:'football', n:'Football', c:'var(--football)', img:U('1566577739112-5180d4bf9390'), alt:'A football resting on the yard line', d:'NFL takes, contracts and the numbers behind them.'},
   {k:'soccer', n:'Soccer', c:'var(--soccer)', img:U('1767916732786-a83902ffc25c'), alt:'A packed soccer stadium at night', d:'Leagues and tournaments from around the world.'},
-  {k:'basketball', n:'Basketball', c:'var(--basketball)', img:U('1546519638-68e109498ffc'), alt:'A basketball dropping through the net', d:'Overreactions, graded, plus the bets worth making.'},
+  {k:'basketball', n:'Basketball', c:'var(--basketball)', img:U('1546519638-68e109498ffc'), alt:'A basketball dropping through the net', d:'NBA takes and the stats behind them.'},
   {k:'other', n:'Other sports', c:'var(--other)', img:U('1632946269126-0f8edbe8b068'), alt:'A golf ball near the pin', d:'Hockey, baseball, golf and whatever else is on.'}
 ];
 const STORE = 'https://tuff-calls.creator-spring.com/listing/tuff-calls-rebrand';
@@ -206,7 +206,7 @@ function home(){
     html = `<article class="hero"><div class="stack">
       <span class="tag" style="background:var(--soccer)">Now live · first articles coming soon</span>
       <h1>Welcome to Tuff Calls.</h1>
-      <p class="lede">Takes on NASCAR, football, soccer, basketball and whatever else is on. Straight takes and betting analysis. The first articles drop soon.</p>
+      <p class="lede">Takes on NASCAR, football, soccer, basketball and whatever else is on. Straight takes and the stats behind them. The first articles drop soon.</p>
       <a class="btn" href="${STORE}">Shop Tuff Calls gear</a></div>
       <div class="pic"><div class="bar">welcome.jpg</div><img src="${HERO(1400)}" alt="A floodlight over a night game"></div></article>`;
   }
