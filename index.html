@@ -106,7 +106,8 @@ footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}fo
   gtag('js', new Date());
   // count each article (#hash) as its own page, reported as /a/<article-id>
   function tcLoc(){ var h=location.hash.replace(/^#/,''); return location.origin + (h ? '/a/' + h : '/'); }
-  gtag('config', 'G-Z3W9QXZHYW', { page_location: tcLoc() });
+  gtag('config', 'G-Z3W9QXZHYW', { send_page_view: false });
+  gtag('event', 'page_view', { page_location: tcLoc() });
   window.addEventListener('hashchange', function () {
     setTimeout(function () {
       gtag('event', 'page_view', { page_location: tcLoc(), page_title: document.title });
