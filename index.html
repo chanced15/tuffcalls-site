@@ -98,12 +98,13 @@ input[type=search]{width:100%;min-height:42px;padding:0 10px;font:16px Inter,san
 footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}footer a{color:var(--ink2)}
 @media(max-width:600px){.ico{width:84px}.tb{display:none}}
 </style>
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCD4BL92"></script>
 <script>
-  // GoatCounter: count each article (#hash) as its own page
-  window.goatcounter = { path: function () { return location.pathname + (location.hash.length > 1 ? location.hash : ''); } };
-  window.addEventListener('hashchange', function () { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(); });
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 </script>
-<script data-goatcounter="https://tuffcalls.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap"><div class="inner">
