@@ -1,0 +1,74 @@
+media:
+  input: graphics
+  output: /graphics
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+  maxsize: 8MB
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: _articles
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    subfolders: false
+    view:
+      fields: [title, author, sport, date, ready]
+      primary: title
+      sort: [date, title]
+      search: [title, author]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: dek
+        label: Summary line
+        description: One sentence that shows under the headline.
+        type: string
+        required: true
+      - name: sport
+        label: Sport
+        type: select
+        required: true
+        options:
+          values:
+            - { value: nascar, label: NASCAR }
+            - { value: football, label: Football }
+            - { value: soccer, label: Soccer }
+            - { value: basketball, label: Basketball }
+            - { value: other, label: Other sports }
+      - name: author
+        label: Byline (your name)
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        description: Newest articles show first on the front page.
+        type: date
+        options:
+          time: true
+          format: 'yyyy-MM-dd HH:mm'
+      - name: cover
+        label: Cover image
+        description: Shows at the top of the article. 1600x900 works best. Leave empty to use the sport's photo.
+        type: image
+      - name: cover_alt
+        label: Cover image description
+        description: A short description of the cover image, for screen readers.
+        type: string
+      - name: ready
+        label: Ready to publish
+        description: Leave this off while you're writing. The article only appears on tuffcalls.com once this is on.
+        type: boolean
+        default: false
+      - name: body
+        label: Article
+        description: Use Heading 2 for section headers. Images you add here show inside the article.
+        type: rich-text
+        options:
+          format: markdown

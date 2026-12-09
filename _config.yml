@@ -1,0 +1,7 @@
+# Jekyll builds /articles.json from the files in _articles/ (one file per article).
+# Articles are written in the Pages CMS editor (app.pagescms.org) or by hand.
+timezone: America/Chicago
+collections:
+  articles:
+    output: false
+exclude: [_headers, README.md]

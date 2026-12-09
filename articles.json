@@ -1,0 +1,7 @@
+---
+layout: null
+---
+{%- assign arts = site.articles | where_exp: "a", "a.ready == true" | sort: "date" | reverse -%}
+[{%- for a in arts -%}
+{"id":{{ a.slug | jsonify }},"sport":{{ a.sport | jsonify }},"author":{{ a.author | jsonify }},"date":{{ a.date | date_to_xmlschema | jsonify }},"title":{{ a.title | jsonify }},"dek":{{ a.dek | jsonify }},"img":{{ a.cover | jsonify }},"alt":{{ a.cover_alt | jsonify }},"body":{{ a.content | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]
