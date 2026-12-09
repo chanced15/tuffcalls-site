@@ -104,12 +104,12 @@ footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}fo
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  // count each article (#hash) as its own page
-  gtag('config', 'G-Z3W9QXZHYW', { page_location: location.href, page_title: document.title });
+  // count each article (#hash) as its own page, reported as /a/<article-id>
+  function tcLoc(){ var h=location.hash.replace(/^#/,''); return location.origin + (h ? '/a/' + h : '/'); }
+  gtag('config', 'G-Z3W9QXZHYW', { page_location: tcLoc() });
   window.addEventListener('hashchange', function () {
     setTimeout(function () {
-      gtag('set', { page_location: location.href, page_title: document.title });
-      gtag('event', 'page_view');
+      gtag('event', 'page_view', { page_location: tcLoc(), page_title: document.title });
     }, 300);
   });
 </script>
