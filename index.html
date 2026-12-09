@@ -104,6 +104,14 @@ footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}fo
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // count each article (#hash) as its own page
+  gtag('set', { page_location: location.href });
+  window.addEventListener('hashchange', function () {
+    setTimeout(function () {
+      gtag('set', { page_location: location.href, page_title: document.title });
+      gtag('event', 'page_view');
+    }, 300);
+  });
 </script>
 </head>
 <body>
