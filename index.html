@@ -106,6 +106,13 @@ input[type=search]{width:100%;min-height:42px;padding:0 10px;font:16px Inter,san
 .dot{width:10px;height:10px;flex:none}
 footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}footer a{color:var(--ink2)}
 @media(max-width:600px){.ico{width:84px}.tb{display:none}}
+/* Full-size stock pick graphics */
+#stock-chart {padding:0;border:2px solid var(--lo);background:var(--win);max-width:96vw}
+#stock-chart::backdrop {background:#070811e6}
+#stock-chart form {display:flex;justify-content:space-between;padding:8px}
+#stock-chart div {width:min(95vw,1520px);max-height:calc(90vh - 66px);overflow:auto}
+#stock-chart img {display:block;width:100%}
+#stock-chart img.big {width:max(100%,1024px);max-width:none}
 </style>
 <!-- Google tag (Google Analytics) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3W9QXZHYW"></script>
@@ -315,11 +322,36 @@ function latest(){
     ? `<ol>${ARTICLES.slice(0,5).map(a => `<li><a href="#${esc(a.id)}">${esc(a.title)}</a></li>`).join('')}</ol>`
     : `<p class="empty">This folder is empty. New articles will show up here as soon as they're posted.</p>`;
 }
+function setupStockCharts(){
+  const dialog = document.createElement('dialog');
+  dialog.id = 'stock-chart';
+  dialog.setAttribute('aria-label','Expanded graphic');
+  dialog.innerHTML = '<form method="dialog"><button class="btn" type="button">Zoom in</button><button class="btn">Close ×</button></form><div><img alt=""></div>';
+  $('view').append(dialog);
+  const image = dialog.querySelector('img'), zoom = dialog.querySelector('button');
+  zoom.onclick = () => { zoom.textContent = image.classList.toggle('big') ? 'Fit to screen' : 'Zoom in'; };
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+  for (const pic of $('view').querySelectorAll('.art img')) {
+    pic.tabIndex = 0;
+    pic.setAttribute('role','button');
+    pic.style.cursor = 'zoom-in';
+    pic.title = 'Enlarge graphic';
+    pic.onclick = () => {
+      image.src = pic.src;
+      image.alt = pic.alt;
+      image.className = '';
+      zoom.textContent = 'Zoom in';
+      dialog.showModal();
+      image.parentNode.scrollTo(0,0);
+    };
+    pic.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pic.click(); } };
+  }
+}
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const a = ARTICLES.find(x => x.id === h);
   let cur = '';
-  if (a) { $('view').innerHTML = articleView(a); cur = 'sport-' + a.sport; }
+  if (a) { $('view').innerHTML = articleView(a); cur = 'sport-' + a.sport; if (a.id === 'nascar-stock-picks-2027') setupStockCharts(); }
   else if (h.startsWith('sport-')) { $('view').innerHTML = sportView(h.slice(6)); cur = h; }
   else { $('view').innerHTML = home(); }
   document.querySelectorAll('.ico[data-h]').forEach(el => el.setAttribute('aria-current', String(el.dataset.h === cur)));
