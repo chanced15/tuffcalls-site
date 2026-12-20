@@ -15,7 +15,7 @@ No one wins in a lockout. The players can’t use team facilities, and base sala
 
 Conveniently, this year is different. A young, up-and-coming baseball league is poised to fill the void left by the MLB lockout and announce its presence on the American sports scene. All you need to do is follow the money. The Savannah Bananas and the Banana Ball Championship League are shutting down the MLB and forcing us to watch Banana Ball.
 
-![Savannah Bananas players celebrate on the field.](https://images.squarespace-cdn.com/content/v1/5b1836dfcef3722d30357d46/553b96b6-6481-4e72-8290-7801d93901df/Bananasthre.png#Savannah_Bananas "Via Hemispheres")
+![Malachi Mitchell flips upside down as his Savannah Bananas teammates cheer.](https://ca-times.brightspotcdn.com/dims4/default/c570ce0/2147483647/strip/true/crop/6000x4000%2B0%2B0/resize/2000x1333%21/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fa6%2Fc6%2F9ff6200d463f8c63cda8a8856277%2F956116-sp-0506-savannah-bananas-kkn-21155.jpg#Savannah_Bananas "Kent Nishimura / Los Angeles Times")
 
 If you somehow do not know who the Savannah Bananas are or what “Banana Ball” is, you will. Just give it time. After the Savannah Sand Gnats relocated in 2015, Jesse and Emily Cole launched a Coastal Plain League expansion team with the fan-voted name Savannah Bananas. They played normal baseball for a few years, but Jesse had bigger dreams in mind, and in 2018, they played their first intra-squad exhibition game using Banana Ball rules.
 
@@ -23,7 +23,7 @@ Over the next 4 years, they would slowly play more Banana Ball and less baseball
 
 I’m not sure I possess the vocabulary required to adequately describe what Banana Ball is, but just picture the Harlem Globetrotters on a baseball field. Or a traveling circus with a side of baseball. It’s a fast-paced comedy and entertainment spin on baseball with trick plays, choreographed dancing, and crowd involvement.
 
-![Bananas players in yellow perform together on the field.](https://images.foxtv.com/static.fox32chicago.com/www.fox32chicago.com/content/uploads/2025/10/1200/630/gettyimages-2223982460-scaled.jpg?tl=1&ve=1#Savannah_Bananas "Via Getty Images via FOX 32 Chicago")
+![Savannah Bananas players link arms for a synchronized kick line.](https://cdn.abcotvs.com/dip/images/17977287_savannah-bananas-ap-img.jpg?w=1600#Savannah_Bananas "Lindsey Wasson / AP via ABC11")
 
 To keep score, the winner of each inning gets a point, and if no runs are scored, no points are awarded. If the game ends tied on points, they go to a showdown involving one batter, one pitcher, and one fielder. Some other unique Banana Ball rules include:
 
