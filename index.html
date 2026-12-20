@@ -309,10 +309,13 @@ function renderBody(b){
 function articleView(a){
   const s = sp(a.sport), i = ARTICLES.indexOf(a), older = ARTICLES[i+1], newer = ARTICLES[i-1];
   setTitle(a.title);
-  return `<article class="art"><span class="tag" style="background:${s.c}">${esc(s.n)}</span>
+  const heading = a.id === 'baseball-has-a-banana-problem'
+    ? `<figure class="art" style="margin:0;width:100%"><h1 style="margin:0;line-height:0"><img style="display:block;width:100%;height:auto" src="${imgOf(a)}" alt="${esc(a.alt || a.title)}"></h1></figure>`
+    : `<article class="art"><span class="tag" style="background:${s.c}">${esc(s.n)}</span>
     <h1>${esc(a.title)}</h1><p class="lede" style="margin-bottom:10px">${esc(a.dek)}</p>
     <div class="meta">By: ${esc(a.author || 'Chance Durheim')} · ${esc(a.date)} · ${esc(a.read)} read</div></article>
-    <figure class="pic photo art" style="margin:0"><div class="bar">${esc(a.id)}.jpg</div><img src="${imgOf(a)}" alt="${esc(a.alt || s.alt)}"></figure>
+    <figure class="pic photo art" style="margin:0"><div class="bar">${esc(a.id)}.jpg</div><img src="${imgOf(a)}" alt="${esc(a.alt || s.alt)}"></figure>`;
+  return `${heading}
     <div class="art">${renderBody(a.body)}</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#">← Front page</a><a class="btn" href="#sport-${s.k}">More ${esc(s.n)}</a>
     ${older ? `<a class="btn" href="#${esc(older.id)}">Older article</a>` : ''}${newer ? `<a class="btn" href="#${esc(newer.id)}">Newer article</a>` : ''}</div>`;
