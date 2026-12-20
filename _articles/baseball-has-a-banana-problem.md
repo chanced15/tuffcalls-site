@@ -15,7 +15,7 @@ No one wins in a lockout. The players can’t use team facilities, and base sala
 
 Conveniently, this year is different. A young, up-and-coming baseball league is poised to fill the void left by the MLB lockout and announce its presence on the American sports scene. All you need to do is follow the money. The Savannah Bananas and the Banana Ball Championship League are shutting down the MLB and forcing us to watch Banana Ball.
 
-![Malachi Mitchell flips upside down as his Savannah Bananas teammates cheer.](https://ca-times.brightspotcdn.com/dims4/default/36370b5/2147483647/strip/true/crop/6000x4000+0+0/resize/2160x1440!/format/webp/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fa6%2Fc6%2F9ff6200d463f8c63cda8a8856277%2F956116-sp-0506-savannah-bananas-kkn-21155.jpg#Savannah_Bananas "Kent Nishimura / Los Angeles Times")
+![Malachi Mitchell flips upside down as his Savannah Bananas teammates cheer.](/graphics/Savannah_Bananas-Mitchell.webp "Kent Nishimura / Los Angeles Times")
 
 If you somehow do not know who the Savannah Bananas are or what “Banana Ball” is, you will. Just give it time. After the Savannah Sand Gnats relocated in 2015, Jesse and Emily Cole launched a Coastal Plain League expansion team with the fan-voted name Savannah Bananas. They played normal baseball for a few years, but Jesse had bigger dreams in mind, and in 2018, they played their first intra-squad exhibition game using Banana Ball rules.
 
