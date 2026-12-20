@@ -2,7 +2,7 @@ name: Rebuild article list
 on:
   push:
     branches: [main]
-    paths: ['_articles/**', 'tools/build_articles.py']
+    paths: ['index.html', '_articles/**', 'tools/build_articles.py']
   workflow_dispatch:
 permissions:
   contents: write

@@ -113,6 +113,7 @@ footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}fo
 #stock-chart div {width:min(95vw,1520px);max-height:calc(90vh - 66px);overflow:auto}
 #stock-chart img {display:block;width:100%}
 #stock-chart img.big {width:max(100%,1024px);max-width:none}
+#copyLink:not([data-copy-article]){display:none}
 </style>
 <!-- Google tag (Google Analytics) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3W9QXZHYW"></script>
@@ -136,13 +137,11 @@ footer{padding:0 3vw 18px;color:var(--muted);font-size:13px;text-align:center}fo
   <nav class="icons" id="icons" aria-label="Sections"></nav>
   <div class="cols">
     <section class="main win" aria-labelledby="wt">
-      <div class="bar"><span class="t" id="wt">Tuff Calls</span><button class="ctl" id="homebtn" aria-label="Back to the front page" title="Front page">⌂</button></div>
+      <div class="bar"><span class="t" id="wt">Tuff Calls</span><button type="button" id="copyLink" class="ctl" style="width:85px;height:28px;cursor:pointer" aria-live="polite">Copy Link</button><button class="ctl" id="homebtn" aria-label="Back to the front page" title="Front page">⌂</button></div>
       <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>S</u>ports</span><span><u>H</u>elp</span></div>
       <div class="well"><div class="body" id="view"></div></div>
     </section>
     <aside class="side">
-      <div class="win"><div class="bar"><span class="t">About.txt</span></div>
-        <div class="well">Tuff Calls covers NASCAR, football, soccer, basketball and whatever else is on. Straight takes and the stats behind them.</div></div>
       <div class="win"><div class="bar"><span class="t">Find</span></div>
         <div style="padding:12px"><label for="q" style="display:block;font-size:14px;color:var(--ink2);margin-bottom:8px">Search articles:</label>
         <input id="q" type="search" placeholder="Team, driver, player…" autocomplete="off"><div class="results" id="results" aria-live="polite"></div></div></div>
@@ -227,25 +226,25 @@ const imgOf = a => a.img ? esc(a.img) : sp(a.sport).img(1200);
 
 // desktop icons + start menu
 const ICONS = [{h:'', n:'Front Page', c:'#f5d76e'}, ...SPORTS.map(s => ({h:'sport-'+s.k, n:s.n, c:s.c}))];
-$('icons').innerHTML = ICONS.map(i => `<a class="ico" href="#${i.h}" data-h="${i.h}">${folder(i.c)}<span>${esc(i.n)}</span></a>`).join('') +
+$('icons').innerHTML = ICONS.map(i => `<a class="ico" href="/#${i.h}" data-h="${i.h}">${folder(i.c)}<span>${esc(i.n)}</span></a>`).join('') +
   `<a class="ico" href="${FM27}">${folder('#2ee68a')}<span>FM27 Database</span></a>` +
   `<a class="ico" href="${STORE}">${folder('#d9d9d9')}<span>Store</span></a>`;
-$('startlist').innerHTML = ICONS.map(i => `<li><a href="#${i.h}"><span class="dot" style="background:${i.c}"></span>${esc(i.n)}</a></li>`).join('') +
+$('startlist').innerHTML = ICONS.map(i => `<li><a href="/#${i.h}"><span class="dot" style="background:${i.c}"></span>${esc(i.n)}</a></li>`).join('') +
   `<li class="sep" role="separator"></li><li><a href="${FM27}"><span class="dot" style="background:#2ee68a"></span>FM27 Database</a></li><li><a href="${STORE}"><span class="dot" style="background:#d9d9d9"></span>Store</a></li>`;
 const sm = $('startmenu'), sb = $('start');
 const closeStart = () => { sm.hidden = true; sb.setAttribute('aria-expanded','false'); };
 sb.addEventListener('click', e => { e.stopPropagation(); const open = sm.hidden; sm.hidden = !open; sb.setAttribute('aria-expanded', String(open)); });
 document.addEventListener('click', e => { if (!sm.contains(e.target)) closeStart(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStart(); });
-$('homebtn').addEventListener('click', () => { location.hash = ''; });
+$('homebtn').addEventListener('click', () => { location.assign('/'); });
 
 function cardSport(s){
-  return `<a class="card" href="#sport-${s.k}"><img src="${s.img(800)}" alt="${esc(s.alt)}" loading="lazy" style="border-color:${s.c}">
+  return `<a class="card" href="/#sport-${s.k}"><img src="${s.img(800)}" alt="${esc(s.alt)}" loading="lazy" style="border-color:${s.c}">
     <span class="k" style="color:${s.c}">${count(s.k) ? plural(count(s.k)) : 'No articles yet'}</span><span class="h">${esc(s.n)}</span><span class="d">${esc(s.d)}</span></a>`;
 }
 function rowArticle(a){
   const s = sp(a.sport);
-  return `<a class="row" href="#${esc(a.id)}"><span><span class="k" style="color:${s.c};display:block">${esc(s.n)}</span><span class="h">${esc(a.title)}</span></span><span class="k" style="color:var(--muted)">${esc(a.date)}</span></a>`;
+  return `<a class="row" href="/a/${esc(a.id)}/"><span><span class="k" style="color:${s.c};display:block">${esc(s.n)}</span><span class="h">${esc(a.title)}</span></span><span class="k" style="color:var(--muted)">${esc(a.date)}</span></a>`;
 }
 function setTitle(t){ $('wt').textContent = t; $('tb').textContent = t; document.title = t === 'Tuff Calls' ? 'Tuff Calls' : t + ' · Tuff Calls'; }
 
@@ -259,7 +258,7 @@ function home(){
       <span class="tag" style="background:${s.c}">${esc(s.n)} · Featured article</span>
       <h1>${esc(top.title)}</h1><p class="lede">${esc(top.dek)}</p>
       <span style="font-size:14px;color:var(--muted)">By: ${esc(top.author || 'Chance Durheim')} · ${esc(top.date)} · ${esc(top.read)} read</span>
-      <a class="btn" href="#${esc(top.id)}">Read article</a></div>
+      <a class="btn" href="/a/${esc(top.id)}/">Read article</a></div>
       <div class="pic"><div class="bar">${esc(top.id)}.jpg</div><img src="${imgOf(top)}" alt="${esc(top.alt || s.alt)}"></div></article>
       <hr class="rule"><section><h2 class="sec">Latest articles</h2><div class="list">${ARTICLES.slice(1, 7).map(rowArticle).join('') || '<p class="empty">More articles coming soon.</p>'}</div></section>`;
   } else {
@@ -281,7 +280,7 @@ function sportView(k){
   const s = sp(k), list = ARTICLES.filter(a => a.sport === s.k);
   setTitle(s.n);
   return `<div class="hero"><div class="stack"><span class="tag" style="background:${s.c}">${list.length ? plural(list.length) : 'No articles yet'}</span>
-    <h1>${esc(s.n)}</h1><p class="lede">${esc(s.d)}</p><a class="btn" href="#">← Front page</a></div>
+    <h1>${esc(s.n)}</h1><p class="lede">${esc(s.d)}</p><a class="btn" href="/">← Front page</a></div>
     <div class="pic"><div class="bar">${s.k}.jpg</div><img src="${s.img(1200)}" alt="${esc(s.alt)}"></div></div>
     <hr class="rule"><section><h2 class="sec">Articles</h2><div class="list">${list.map(rowArticle).join('') || '<p class="empty">This folder is empty. New articles will show up here as soon as they\'re posted.</p>'}</div></section>`;
 }
@@ -306,6 +305,18 @@ function renderBody(b){
   flush();
   return out;
 }
+$('copyLink').addEventListener('click', async event => {
+  const button = event.target.closest('[data-copy-article]');
+  if (!button) return;
+  const url = 'https://tuffcalls.com/a/' + encodeURIComponent(button.dataset.copyArticle) + '/';
+  try {
+    await navigator.clipboard.writeText(url);
+    button.textContent = 'Copied!';
+    setTimeout(() => { button.textContent = 'Copy Link'; }, 2000);
+  } catch {
+    window.prompt('Copy this article link', url);
+  }
+});
 function articleView(a){
   const s = sp(a.sport), i = ARTICLES.indexOf(a), older = ARTICLES[i+1], newer = ARTICLES[i-1];
   setTitle(a.title);
@@ -317,12 +328,12 @@ function articleView(a){
     <figure class="pic photo art" style="margin:0"><div class="bar">${esc(a.id)}.jpg</div><img src="${imgOf(a)}" alt="${esc(a.alt || s.alt)}"></figure>`;
   return `${heading}
     <div class="art">${renderBody(a.body)}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#">← Front page</a><a class="btn" href="#sport-${s.k}">More ${esc(s.n)}</a>
-    ${older ? `<a class="btn" href="#${esc(older.id)}">Older article</a>` : ''}${newer ? `<a class="btn" href="#${esc(newer.id)}">Newer article</a>` : ''}</div>`;
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="/">← Front page</a><a class="btn" href="/#sport-${s.k}">More ${esc(s.n)}</a>
+    ${older ? `<a class="btn" href="/a/${esc(older.id)}/">Older article</a>` : ''}${newer ? `<a class="btn" href="/a/${esc(newer.id)}/">Newer article</a>` : ''}</div>`;
 }
 function latest(){
   $('latest').innerHTML = ARTICLES.length
-    ? `<ol>${ARTICLES.slice(0,5).map(a => `<li><a href="#${esc(a.id)}">${esc(a.title)}</a></li>`).join('')}</ol>`
+    ? `<ol>${ARTICLES.slice(0,5).map(a => `<li><a href="/a/${esc(a.id)}/">${esc(a.title)}</a></li>`).join('')}</ol>`
     : `<p class="empty">This folder is empty. New articles will show up here as soon as they're posted.</p>`;
 }
 function setupStockCharts(){
@@ -351,9 +362,13 @@ function setupStockCharts(){
   }
 }
 function route(){
-  const h = decodeURIComponent(location.hash.slice(1));
+  const legacy = location.hash.slice(1);
+  const h = decodeURIComponent(legacy || (location.pathname.match(/^\/a\/([^/]+)\/?$/) || [,''])[1]);
   const a = ARTICLES.find(x => x.id === h);
   let cur = '';
+  if (a) $('copyLink').dataset.copyArticle = a.id;
+  else delete $('copyLink').dataset.copyArticle;
+  if (a && legacy) history.replaceState(null, '', '/a/' + encodeURIComponent(a.id) + '/');
   if (a) { $('view').innerHTML = articleView(a); cur = 'sport-' + a.sport; if (a.id === 'nascar-stock-picks-2027') setupStockCharts(); }
   else if (h.startsWith('sport-')) { $('view').innerHTML = sportView(h.slice(6)); cur = h; }
   else { $('view').innerHTML = home(); }
@@ -365,7 +380,7 @@ $('q').addEventListener('input', () => {
   const t = $('q').value.trim().toLowerCase();
   if (!t) { $('results').innerHTML = ''; return; }
   const hits = ARTICLES.filter(a => (a.title + ' ' + a.dek + ' ' + a.body.filter(x => typeof x === 'string').join(' ') + ' ' + sp(a.sport).n).toLowerCase().includes(t));
-  $('results').innerHTML = hits.length ? hits.slice(0,8).map(a => `<a href="#${esc(a.id)}">${esc(a.title)}</a>`).join('')
+  $('results').innerHTML = hits.length ? hits.slice(0,8).map(a => `<a href="/a/${esc(a.id)}/">${esc(a.title)}</a>`).join('')
     : `<p class="empty">${ARTICLES.length ? 'No articles match that search.' : 'No articles yet. Check back soon.'}</p>`;
 });
 function tick(){ const d = new Date(); $('clock').textContent = d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }

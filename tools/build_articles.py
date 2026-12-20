@@ -21,6 +21,8 @@ DEFAULT_IMG='/graphics/tuffcalls-card.jpg'
 adir=os.path.join(root,'a')
 shutil.rmtree(adir,ignore_errors=True)
 def ab(u): return u if u.startswith('http') else SITE+'/'+u.lstrip('/')
+template=open(os.path.join(root,'index.html'),encoding='utf-8').read()
+tail=template[template.index('<link rel="icon"'):]
 for a in arts:
     img=a['img'] or DEFAULT_IMG  # no cover set -> Tuff Calls card
     e=lambda x: html.escape(str(x or ''),quote=True)
@@ -48,10 +50,7 @@ for a in arts:
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{e(ab(img))}">
 <meta name="twitter:image:alt" content="{e(alt)}">
-<meta http-equiv="refresh" content="0;url=/#{a['id']}">
-<script>location.replace('/#{a['id']}');</script>
-</head><body><p><a href="/#{a['id']}">{e(a['title'])}</a> · Tuff Calls</p></body></html>
-"""
+""" + tail
     os.makedirs(os.path.join(adir,a['id']),exist_ok=True)
     open(os.path.join(adir,a['id'],'index.html'),'w',encoding='utf-8').write(page)
 print(len(arts),'share pages')
