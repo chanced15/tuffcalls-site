@@ -15,9 +15,13 @@ No one wins in a lockout. The players can’t use team facilities, and base sala
 
 Conveniently, this year is different. A young, up-and-coming baseball league is poised to fill the void left by the MLB lockout and announce its presence on the American sports scene. All you need to do is follow the money. The Savannah Bananas and the Banana Ball Championship League are shutting down the MLB and forcing us to watch Banana Ball.
 
+![Savannah Bananas players kneel in a line with their bats in front of the stands.](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Party_Animals_at_Savannah_Bananas%2C_2021-03-27_184655.jpg/1920px-Party_Animals_at_Savannah_Bananas%2C_2021-03-27_184655.jpg "Bananas vs. Party Animals · 2021 · baseballmapper (CC0)")
+
 If you somehow do not know who the Savannah Bananas are or what “Banana Ball” is, you will. Just give it time. After the Savannah Sand Gnats relocated in 2015, Jesse and Emily Cole launched a Coastal Plain League expansion team with the fan-voted name Savannah Bananas. They played normal baseball for a few years, but Jesse had bigger dreams in mind, and in 2018, they played their first intra-squad exhibition game using Banana Ball rules.
 
 Over the next 4 years, they would slowly play more Banana Ball and less baseball as the former proved more popular. By the end of the 2022 season, they ditched the Coastal League and began playing strictly Banana Ball, and this year they played their first season in their own league.
+
+![A Lexington runner heads home as the Savannah Bananas field the ball under the lights.](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Lexington_County_Blowfish_at_Savannah_Bananas%2C_2021-03-26_201105.jpg/1920px-Lexington_County_Blowfish_at_Savannah_Bananas%2C_2021-03-26_201105.jpg "A play at the plate · 2021 · baseballmapper (CC0)")
 
 I’m not sure I possess the vocabulary required to adequately describe what Banana Ball is, but just picture the Harlem Globetrotters on a baseball field. Or a traveling circus with a side of baseball. It’s a fast-paced comedy and entertainment spin on baseball with trick plays, choreographed dancing, and crowd involvement.
 
@@ -44,6 +48,8 @@ This summer, after the dust has settled on two simultaneous Minnesota championsh
 > There will be no sports, just bananas. And they will be everywhere.
 
 But stay strong. Take your kids to a game once if you have to and then move on. They are not the future.
+
+![The Bananas perform along the first-base line in yellow uniforms.](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Lexington_County_Blowfish_at_Savannah_Bananas%2C_2021-03-26_201558.jpg/1920px-Lexington_County_Blowfish_at_Savannah_Bananas%2C_2021-03-26_201558.jpg "First-base choreography · 2021 · baseballmapper (CC0)")
 
 Back in my day, baseball was 2 hours of serenity and 30 minutes of action. I’ve never been to a Banana Ball game, but I assume there are no boomers peacefully filling out a scorebook on their lap with a number 2 pencil. Perhaps instead there are 12-year-olds with iPads keeping track of bat flips, backflips, and base hits using stilts.
 
