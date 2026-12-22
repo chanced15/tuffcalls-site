@@ -1,5 +1,5 @@
 ---
-title: Why I Think Kevin Harvick Is Wrong About Spire Motorsports
+title: Spire Motorsports is Better Than You Think
 dek: I don’t know if Carson Hocevar will ever win a Cup Series championship. I have a hard time believing Spire will be the reason he doesn’t.
 sport: nascar
 author: Chance Durheim
