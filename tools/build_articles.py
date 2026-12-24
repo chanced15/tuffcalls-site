@@ -11,6 +11,7 @@ for f in sorted(glob.glob(os.path.join(root,'_articles','*.md'))):
     if not iso.endswith(('Z','-06:00','-05:00')) and '+' not in iso[10:]: iso+='-06:00'
     arts.append(dict(id=os.path.basename(f)[:-3],sport=m.get('sport','other'),author=m.get('author','Chance Durheim'),date=iso,
       title=m.get('title',''),dek=m.get('dek',''),img=m.get('cover') or '',alt=m.get('cover_alt') or '',body=body.strip()))
+    if m.get("show_cover") is True: arts[-1]["show_cover"]=True
 arts.sort(key=lambda a:a['date'],reverse=True)
 json.dump(arts,open(os.path.join(root,'articles.json'),'w',encoding='utf-8'),ensure_ascii=False)
 print(len(arts),'articles')

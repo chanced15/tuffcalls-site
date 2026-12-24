@@ -224,6 +224,8 @@ const sp = k => SPORTS.find(s => s.k === k) || SPORTS[4];
 const count = k => ARTICLES.filter(a => a.sport === k).length;
 const plural = n => n === 1 ? '1 article' : n + ' articles';
 const folder = c => `<svg width="48" height="40" viewBox="0 0 24 20" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h8l2 2h12v14H1Z" fill="${c}" stroke="#000" stroke-width="1"/><path d="M1 7h22" stroke="#000"/><rect x="2" y="8" width="20" height="2" fill="#fff" opacity=".3"/></svg>`;
+// Covers remain available for social previews. Opt in only on editorial request.
+const showCover = a => a.img && (a.show_cover === true || a.id === 'baseball-has-a-banana-problem');
 const imgOf = a => a.img ? esc(a.img) : sp(a.sport).img(1200);
 
 // desktop icons + start menu
@@ -258,10 +260,10 @@ function home(){
     const s = sp(top.sport);
     html = `<article class="hero"><div class="stack">
       <span class="tag" style="background:${s.c}">${esc(s.n)} · Featured article</span>
-      <h1>${esc(top.title)}</h1><p class="lede">${esc(top.dek)}</p>
+      <h1>${esc(top.title)}</h1>
       <span style="font-size:14px;color:var(--muted)">By: ${esc(top.author || 'Chance Durheim')} · ${esc(top.date)} · ${esc(top.read)} read</span>
       <a class="btn" href="/a/${esc(top.id)}/">Read article</a></div>
-      <div class="pic"><div class="bar">${esc(top.id)}.jpg</div><img src="${imgOf(top)}" alt="${esc(top.alt || s.alt)}"></div></article>
+      ${showCover(top) ? `<div class="pic"><div class="bar">${esc(top.id)}.jpg</div><img src="${imgOf(top)}" alt="${esc(top.alt || s.alt)}"></div>` : ""}</article>
       <hr class="rule"><section><h2 class="sec">Latest articles</h2><div class="list">${ARTICLES.slice(1, 7).map(rowArticle).join('') || '<p class="empty">More articles coming soon.</p>'}</div></section>`;
   } else {
     html = `<article class="hero"><div class="stack">
@@ -325,9 +327,9 @@ function articleView(a){
   const heading = a.id === 'baseball-has-a-banana-problem'
     ? `<figure class="art" style="margin:0;width:100%"><h1 style="margin:0;line-height:0"><img style="display:block;width:100%;height:auto" src="${imgOf(a)}" alt="${esc(a.alt || a.title)}"></h1></figure>`
     : `<article class="art"><span class="tag" style="background:${s.c}">${esc(s.n)}</span>
-    <h1>${esc(a.title)}</h1><p class="lede" style="margin-bottom:10px">${esc(a.dek)}</p>
+    <h1>${esc(a.title)}</h1>
     <div class="meta">By: ${esc(a.author || 'Chance Durheim')} · ${esc(a.date)} · ${esc(a.read)} read</div></article>
-    <figure class="pic photo art" style="margin:0"><div class="bar">${esc(a.id)}.jpg</div><img src="${imgOf(a)}" alt="${esc(a.alt || s.alt)}"></figure>`;
+    ${showCover(a) ? `<figure class="pic photo art" style="margin:0"><div class="bar">${esc(a.id)}.jpg</div><img src="${imgOf(a)}" alt="${esc(a.alt || s.alt)}"></figure>` : ""}`;
   return `${heading}
     <div class="art">${renderBody(a.body)}</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="/">← Front page</a><a class="btn" href="/#sport-${s.k}">More ${esc(s.n)}</a>
